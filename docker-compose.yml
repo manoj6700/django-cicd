@@ -10,7 +10,7 @@ services:
     build: ./frontend
     container_name: ai-scholars-frontend
     ports:
-      - "8080:80"
+      - "80:80"
     restart: always
     depends_on:
       - backend
