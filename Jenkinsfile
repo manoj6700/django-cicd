@@ -12,12 +12,31 @@ pipeline {
         }
 
         stage('Backend Dependencies') {
-            steps {
-                dir('backend') {
-                    sh 'pip install -r requirements.txt'
-                }
-            }
+    steps {
+        dir('backend') {
+            sh '''
+                set -e
+
+                echo "Python version:"
+                python3 --version
+
+                echo "Creating virtual environment..."
+                python3 -m venv venv
+
+                echo "Upgrading pip..."
+                ./venv/bin/python -m pip install --upgrade pip
+
+                echo "Installing requirements..."
+                ./venv/bin/python -m pip install -r requirements.txt
+
+                echo "Checking installed dependencies..."
+                ./venv/bin/python -m pip list
+
+                echo "Backend setup completed!"
+            '''
         }
+    }
+}
 
         stage('Frontend Dependencies') {
             steps {
